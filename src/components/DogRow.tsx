@@ -1,7 +1,8 @@
-import type { Dog } from "@/pages/Home"
+import type { Dog } from "@/pages/HomePage"
 import { cn } from "@/utils/cn"
-import { ChevronUp, Dog as DogIcon, Edit, Loader2, Star, Trash } from "lucide-react"
+import { ChevronDown, Dog as DogIcon, Edit, Loader2, Star, Trash } from "lucide-react"
 import { useState } from "react"
+import { Link } from "react-router"
 
 
 type DogRowParams = {
@@ -22,7 +23,7 @@ const DogRow = ({ dog, favorite, onDelete, onFavorite }: DogRowParams) => {
         setMoreDetails(prev => !prev)
       }}>
         <div className="flex items-center justify-center gap-4">
-          <ChevronUp className={cn("duration-200", moreDetails && "rotate-180")} />
+          <ChevronDown className={cn("duration-200", moreDetails && "rotate-180")} />
 
           <div className="p-4 rounded-full bg-black/10">
             <DogIcon />
@@ -46,7 +47,7 @@ const DogRow = ({ dog, favorite, onDelete, onFavorite }: DogRowParams) => {
           </button>
 
           {/* Edit button */}
-          <button className="p-6 bg-transparent border-x border-gray-300 duration-100 hover:bg-gray-400"><Edit /></button>
+          <Link to={`/dogs/${dog.id}`} className="p-6 bg-transparent border-x border-gray-300 duration-100 hover:bg-gray-400"><Edit /></Link>
 
           {/* Delete button */}
           <button disabled={deleting} className="p-6 bg-transparent border-gray-300 duration-100 hover:bg-gray-400" onClick={async e => {
