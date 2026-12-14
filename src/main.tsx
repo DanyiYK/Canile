@@ -6,6 +6,7 @@ import MainLayout from './layouts/MainLayout'
 import AddDog from './pages/AddDogPage'
 import HomePage from './pages/HomePage'
 import EditDogPage from './pages/EditDogPage'
+import NotFoundPage from './pages/NotFoundPage'
 
 const ROUTER = createBrowserRouter([
   {
@@ -26,6 +27,10 @@ const ROUTER = createBrowserRouter([
       }
     ]
   },
+  {
+    path: "*",
+    element: <NotFoundPage />
+  }
 ])
 
 createRoot(document.getElementById('root')!).render(
