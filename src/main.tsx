@@ -1,13 +1,30 @@
+import '@/index.css'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { createBrowserRouter, RouterProvider } from 'react-router'
-import '@/index.css'
-import Home from '@/pages/Home.tsx'
+import MainLayout from './layouts/MainLayout'
+import AddDog from './pages/AddDogPage'
+import HomePage from './pages/HomePage'
+import EditDogPage from './pages/EditDogPage'
 
 const ROUTER = createBrowserRouter([
   {
     path: "",
-    element: <Home />
+    element: <MainLayout />,
+    children: [
+      {
+        path: "",
+        element: <HomePage />
+      },
+      {
+        path: "/dogs/new",
+        element: <AddDog />
+      },
+      {
+        path: "/dogs/:id",
+        element: <EditDogPage />
+      }
+    ]
   },
 ])
 
